@@ -20,7 +20,7 @@
 </head>
 <body>
   <h1>Privacy Policy — Tekmetric Sandbox Reset</h1>
-  <p class="updated">Last updated: September 2026</p>
+  <p class="updated">Last updated: December 2026</p>
 
   <p>Tekmetric Sandbox Reset is an internal browser extension used by Tekmetric staff to
   reset a Tekmetric sandbox environment to a known baseline after demos, and to manage demo
@@ -32,13 +32,23 @@
     <code>XSRF-TOKEN</code> cookie for <code>sandbox.tekmetric.com</code> immediately before
     each request it makes, so its requests are authenticated the same way your browser
     already authenticates you on that site. It does not read cookies for any other site.</li>
-    <li><strong>Connection settings.</strong> The extension stores one small settings object
-    locally in your browser (which sandbox shop it's connected to) so it doesn't have to be
-    re-entered each session.</li>
-    <li><strong>Team activity data.</strong> Actions taken through the extension (resets,
-    generated demo data, activity log entries) sync to a shared Firebase/Firestore database
-    so the internal team can see recent activity and shared templates. This data is limited
-    to sandbox/demo activity, not real customer data.</li>
+    <li><strong>Settings kept in your browser.</strong> The extension stores a few small settings
+    locally in your browser: which sandbox shop it's connected to and the sandbox login it saw
+    when you connected (so it doesn't have to be re-entered each session), your display
+    preferences, and the status of the optional scheduled reset on that computer.</li>
+    <li><strong>Team data.</strong> Actions taken through the extension (resets, generated demo
+    data, activity log entries) and shared team data sync to a shared Firebase/Firestore database
+    so the internal team can see recent activity and use shared templates. This includes saved
+    "safety-net" copies of sandbox settings (labor rates, marketing sources, customers, canned
+    jobs), demo-data recipes, the team roster (each person's name and work email) with what each
+    person is allowed to do, and the settings and results of the optional scheduled reset. This
+    data is limited to sandbox/demo activity, not real customer data.</li>
+    <li><strong>Clearing Superpowers demo data.</strong> When a person uses the "clear Superpowers
+    data" option (on the Demo Modes page, or as a step of the scheduled reset), the extension
+    sends that person's current Tekmetric sandbox login, the sandbox shop number and the numbers
+    of the demo repair orders to the Shop Hero Superpowers server, which is run by the same team.
+    The server uses them to confirm the login and clear the records Superpowers saved for those
+    demo repair orders. Sandbox only.</li>
   </ul>
 
   <h2>What we don't do</h2>
