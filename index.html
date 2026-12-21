@@ -44,11 +44,17 @@
     person is allowed to do, and the settings and results of the optional scheduled reset. This
     data is limited to sandbox/demo activity, not real customer data.</li>
     <li><strong>Clearing Superpowers demo data.</strong> When a person uses the "clear Superpowers
-    data" option (on the Demo Modes page, or as a step of the scheduled reset), the extension
-    sends that person's current Tekmetric sandbox login, the sandbox shop number and the numbers
-    of the demo repair orders to the Shop Hero Superpowers server, which is run by the same team.
-    The server uses them to confirm the login and clear the records Superpowers saved for those
-    demo repair orders. Sandbox only.</li>
+    data" option (on the Demo Modes page, or as a step of the scheduled reset), the extension asks
+    them to sign in with their own Google account, in Google's own sign-in window; the extension
+    never sees their Google password. Google hands the extension a short-lived access token (good
+    for about an hour), which is kept only in the browser's temporary session memory and is gone
+    when the browser closes. The extension also reads the account's email address so it can show
+    which account is in use and pick the same account again next time; that email address stays in
+    the browser's local settings until the person signs out. Using the token, the extension talks
+    directly to Google's Firestore service to look up and delete the records Superpowers saved for
+    the demo repair orders the person chose, identified by the sandbox shop number and the repair
+    order numbers. Only Google accounts that already have access to the Superpowers database can do
+    this. None of this is sent to anyone else. Sandbox only.</li>
   </ul>
 
   <h2>What we don't do</h2>
