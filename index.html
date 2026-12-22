@@ -55,6 +55,18 @@
     the demo repair orders the person chose, identified by the sandbox shop number and the repair
     order numbers. Only Google accounts that already have access to the Superpowers database can do
     this. None of this is sent to anyone else. Sandbox only.</li>
+    <li><strong>Signing in to the tool.</strong> From version 0.6.0 people can sign in to the extension,
+    and an admin keeps an invite list that decides who may use it. A person signs in either with their Google
+    account, in Google's own sign-in window (the extension never sees their Google password; Google hands the
+    extension a one-time proof of who they are, which is passed to Google's Firebase Authentication service),
+    or with an email address and a password they choose (the password is sent to Firebase Authentication, which
+    stores it protected and emails a verification link to the address; the extension does not keep the password).
+    Firebase Authentication keeps the sign-in account (the email address and how it signs in) for the project, and
+    the signed-in session is kept in the browser on that computer until the person signs out. The invite list is
+    kept in the same team database and holds, for each invited person, their email address and name, whether they
+    are an admin, who invited them and when, the date an invitation was prepared, and the dates of their first and
+    most recent sign-in. Invitations are sent by the admin from their own email program; the extension does not send
+    email. None of this is sent to anyone else.</li>
   </ul>
 
   <h2>What we don't do</h2>
